@@ -118,5 +118,22 @@
         "descuento": 13.0
       }
     ]
+  },
+  {
+    "id": "O007",
+    "articles": [
+      {
+        "nombre": "PS5",
+        "cant": 1,
+        "precio": 700.0,
+        "descuento": 10.0
+      },
+      {
+        "nombre": "Mando PS5",
+        "cant": 2,
+        "precio": 50.0,
+        "descuento": 10.0
+      }
+    ]
   }
 ]

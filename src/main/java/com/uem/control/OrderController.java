@@ -12,6 +12,7 @@ import com.uem.view.OrderView;
 import com.uem.model.ExchangeRateService;
 import com.uem.model.OrderRepository;
 import com.uem.view.NewOrderDialog;
+import com.uem.view.EditOrderDialog;
 
 public class OrderController {
 
@@ -53,6 +54,7 @@ public class OrderController {
 
     view.getDeleteButton().addActionListener(e -> borrarPedidoActual());
     view.getNewOrderButton().addActionListener(e -> abrirFormularioNuevoPedido());
+    view.getEditButton().addActionListener(e -> abrirFormularioEditarPedido());
 
 }
 
@@ -134,6 +136,34 @@ private void borrarPedidoActual() {
         JOptionPane.showMessageDialog(view, "Pedido eliminado correctamente.");
     }
 }
+
+private void abrirFormularioEditarPedido() {
+    // 1. Comprobamos que haya un pedido buscado en pantalla
+    if (this.orderEncontrada == null) {
+        JOptionPane.showMessageDialog(view, "Primero busca y selecciona el pedido que deseas editar.");
+        return;
+    }
+
+    if (this.orderEncontrada.getArticulos() == null || this.orderEncontrada.getArticulos().isEmpty()) {
+        JOptionPane.showMessageDialog(view, "Este pedido no tiene artículos para editar.");
+        return;
+    }
+
+    EditOrderDialog dialog = new EditOrderDialog(view, this.orderEncontrada);
+
+    // 2. Al guardar, aplicamos cambios en memoria, sobrescribimos JSON y refrescamos detalle
+    dialog.getSaveChangesBtn().addActionListener(ev -> {
+        if (dialog.aplicarCambios()) {
+            this.repository.guardarPedidos(this.orders);
+            actualizarPantalla();
+            dialog.dispose();
+            JOptionPane.showMessageDialog(view, "Pedido actualizado correctamente.");
+        }
+    });
+
+    dialog.setVisible(true);
+}
+
 
 
 }

@@ -61,10 +61,11 @@ public class Article {
         return getCalc().multiply(this.cant, this.precio);
     }
 
-    public double getDiscountedAmount() {
-        double gross = this.getGrossAmount();
-        return gross - getCalc().discount(gross, this.descuento);
-    }
+public double getDiscountedAmount() {
+    double gross = this.getGrossAmount();
+    return getCalc().discount(gross, this.descuento);
+}
+
 
     public String toString(double euroDolarChange) {
         return getNombre() + " x " + getCant() + " @ " + getPrecio() * euroDolarChange

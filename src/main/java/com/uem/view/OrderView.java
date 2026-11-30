@@ -1,50 +1,79 @@
 package com.uem.view;
 
+import java.awt.*;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.TitledBorder;
 import com.uem.model.Order;
-import java.awt.*;
 
 public class OrderView extends JFrame {
-    private JTextField searchField = new JTextField(10);
+    private JTextField searchField = new JTextField(12);
     private JButton searchButton = new JButton("Search");
-    private JTextArea resultArea = new JTextArea(10, 40);
+    private JTextArea resultArea = new JTextArea();
     private JLabel label = new JLabel("Order ID:");
     private String[] monedas = {"EUR (€)", "USD ($)"};
     private JComboBox<String> comboMonedas = new JComboBox<>(monedas);
-    private JTextArea idListArea = new JTextArea();
+    private JTextArea idListArea = new JTextArea(20, 15);
     private JButton newOrderButton = new JButton("Nuevo Pedido");
     private JButton deleteButton = new JButton("Borrar Pedido");
+    private JButton editButton = new JButton("Editar Pedido");
 
 
     public OrderView() {
         setTitle("Order Management");
-
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new FlowLayout());
+        
+        // Pantalla completa al abrir
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setMinimumSize(new Dimension(800, 500));
 
         // Icono de la aplicación
-        ImageIcon imageIcon = new ImageIcon(getClass().getResource("/pedido.png"));
-        setIconImage(imageIcon.getImage());
+        if (getClass().getResource("/pedido.png") != null) {
+            ImageIcon imageIcon = new ImageIcon(getClass().getResource("/pedido.png"));
+            setIconImage(imageIcon.getImage());
+        }
 
-        add(label);
-        add(searchField);
-        add(searchButton);
-        add(comboMonedas);
+        // Panel principal con márgenes limpios y BorderLayout
+        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
+        mainPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
+        setContentPane(mainPanel);
+
+        // --- ARRIBA: Barra de búsqueda y acciones ---
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
+        topPanel.add(label);
+        topPanel.add(searchField);
+        topPanel.add(searchButton);
+        topPanel.add(Box.createHorizontalStrut(15));
+        topPanel.add(comboMonedas);
+        topPanel.add(Box.createHorizontalStrut(15));
+        topPanel.add(newOrderButton);
+        topPanel.add(deleteButton);
+        topPanel.add(editButton);
+
+
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+
+        // --- IZQUIERDA: Lista de pedidos disponibles ---
         idListArea.setEditable(false);
-        add(idListArea);
-        add(newOrderButton);
-        add(deleteButton);
+        idListArea.setMargin(new Insets(10, 10, 10, 10));
+        JScrollPane leftScroll = new JScrollPane(idListArea);
+        leftScroll.setBorder(new TitledBorder("Pedidos disponibles"));
+        leftScroll.setPreferredSize(new Dimension(220, 0));
+        mainPanel.add(leftScroll, BorderLayout.WEST);
 
-        JScrollPane scrollPane = new JScrollPane(resultArea);
-        scrollPane.setPreferredSize(new Dimension(450, 200));
-        add(scrollPane);
-        pack();
+        // --- CENTRO: Detalle del pedido ---
+        resultArea.setEditable(false);
+        resultArea.setMargin(new Insets(15, 15, 15, 15));
+        JScrollPane centerScroll = new JScrollPane(resultArea);
+        centerScroll.setBorder(new TitledBorder("Detalle del pedido"));
+        mainPanel.add(centerScroll, BorderLayout.CENTER);
+
         setVisible(true);
     }
 
     public String getSearchId() {
-        return searchField.getText();
+        return searchField.getText().trim();
     }
 
     public JButton getSearchButton() {
@@ -52,7 +81,6 @@ public class OrderView extends JFrame {
     }
 
     public void displayOrder(Order order, double rate, double euroDolarChange, String moneda) {
-
         if (order == null) {
             resultArea.setText("Pedido no encontrado");
         } else {
@@ -83,17 +111,13 @@ public class OrderView extends JFrame {
         return comboMonedas;
     }
 
-    public void setOrders(List<Order> orders){
-        String textoIds = "Pedidos disponibles: ";
-        for(int i = 0; i < orders.size() ; i++){
-            textoIds += orders.get(i).getId();
-        
-                if (i < orders.size() - 1) {
-            textoIds += "\n ";
+    public void setOrders(List<Order> orders) {
+        StringBuilder textoIds = new StringBuilder();
+        for (int i = 0; i < orders.size(); i++) {
+            textoIds.append(orders.get(i).getId()).append("\n");
         }
+        idListArea.setText(textoIds.toString());
     }
-    idListArea.setText(textoIds);
-}
 
     public JButton getNewOrderButton() {
         return newOrderButton;
@@ -101,11 +125,14 @@ public class OrderView extends JFrame {
 
     public JButton getDeleteButton() {
         return deleteButton;
-}
+    }
 
     public void limpiarDetalle() {
         resultArea.setText("");
         searchField.setText("");
     }
 
+    public JButton getEditButton() {
+        return editButton;
+    }
 }
