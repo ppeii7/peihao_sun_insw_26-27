@@ -1,0 +1,139 @@
+[
+  {
+    "id": "O001",
+    "articles": [
+      {
+        "nombre": "Keyboard",
+        "cant": 2,
+        "precio": 50.0,
+        "descuento": 10.0
+      },
+      {
+        "nombre": "Mouse",
+        "cant": 1,
+        "precio": 30.0,
+        "descuento": 0.0
+      },
+      {
+        "nombre": "Charger",
+        "cant": 1,
+        "precio": 20.0,
+        "descuento": 5.0
+      }
+    ]
+  },
+  {
+    "id": "O002",
+    "articles": [
+      {
+        "nombre": "Monitor",
+        "cant": 1,
+        "precio": 200.0,
+        "descuento": 5.0
+      },
+      {
+        "nombre": "Headset",
+        "cant": 2,
+        "precio": 40.0,
+        "descuento": 15.0
+      }
+    ]
+  },
+  {
+    "id": "O003",
+    "articles": [
+      {
+        "nombre": "Call of Duty",
+        "cant": 1,
+        "precio": 50.0,
+        "descuento": 0.0
+      },
+      {
+        "nombre": "Gaming Chair",
+        "cant": 1,
+        "precio": 440.0,
+        "descuento": 10.0
+      }
+    ]
+  },
+  {
+    "id": "O004",
+    "articles": [
+      {
+        "nombre": "Laptop",
+        "cant": 3,
+        "precio": 890.0,
+        "descuento": 5.0
+      }
+    ]
+  },
+  {
+    "id": "O005",
+    "articles": [
+      {
+        "nombre": "Iphone X",
+        "cant": 1,
+        "precio": 500.0,
+        "descuento": 2.0
+      },
+      {
+        "nombre": "Nvidia Graphic card",
+        "cant": 2,
+        "precio": 650.0,
+        "descuento": 20.0
+      },
+      {
+        "nombre": "Apple Airpods 3",
+        "cant": 1,
+        "precio": 99.99,
+        "descuento": 13.0
+      },
+      {
+        "nombre": "Garmin Fenix 7X",
+        "cant": 4,
+        "precio": 829.0,
+        "descuento": 15.0
+      }
+    ]
+  },
+  {
+    "id": "O006",
+    "articles": [
+      {
+        "nombre": "Rimmel",
+        "cant": 3,
+        "precio": 10.0,
+        "descuento": 15.0
+      },
+      {
+        "nombre": "Chaqueta Stradivarius",
+        "cant": 1,
+        "precio": 49.99,
+        "descuento": 20.0
+      },
+      {
+        "nombre": "Botas",
+        "cant": 1,
+        "precio": 60.0,
+        "descuento": 13.0
+      }
+    ]
+  },
+  {
+    "id": "O007",
+    "articles": [
+      {
+        "nombre": "PS5",
+        "cant": 1,
+        "precio": 700.0,
+        "descuento": 10.0
+      },
+      {
+        "nombre": "Mando PS5",
+        "cant": 2,
+        "precio": 50.0,
+        "descuento": 10.0
+      }
+    ]
+  }
+]
