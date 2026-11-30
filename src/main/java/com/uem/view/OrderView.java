@@ -1,5 +1,6 @@
 package com.uem.view;
 
+import java.util.List;
 import javax.swing.*;
 import com.uem.model.Order;
 import java.awt.*;
@@ -11,6 +12,10 @@ public class OrderView extends JFrame {
     private JLabel label = new JLabel("Order ID:");
     private String[] monedas = {"EUR (€)", "USD ($)"};
     private JComboBox<String> comboMonedas = new JComboBox<>(monedas);
+    private JTextArea idListArea = new JTextArea();
+    private JButton newOrderButton = new JButton("Nuevo Pedido");
+    private JButton deleteButton = new JButton("Borrar Pedido");
+
 
     public OrderView() {
         setTitle("Order Management");
@@ -26,6 +31,10 @@ public class OrderView extends JFrame {
         add(searchField);
         add(searchButton);
         add(comboMonedas);
+        idListArea.setEditable(false);
+        add(idListArea);
+        add(newOrderButton);
+        add(deleteButton);
 
         JScrollPane scrollPane = new JScrollPane(resultArea);
         scrollPane.setPreferredSize(new Dimension(450, 200));
@@ -73,4 +82,30 @@ public class OrderView extends JFrame {
     public JComboBox<String> getComboMonedas() {
         return comboMonedas;
     }
+
+    public void setOrders(List<Order> orders){
+        String textoIds = "Pedidos disponibles: ";
+        for(int i = 0; i < orders.size() ; i++){
+            textoIds += orders.get(i).getId();
+        
+                if (i < orders.size() - 1) {
+            textoIds += "\n ";
+        }
+    }
+    idListArea.setText(textoIds);
+}
+
+    public JButton getNewOrderButton() {
+        return newOrderButton;
+    }
+
+    public JButton getDeleteButton() {
+        return deleteButton;
+}
+
+    public void limpiarDetalle() {
+        resultArea.setText("");
+        searchField.setText("");
+    }
+
 }
